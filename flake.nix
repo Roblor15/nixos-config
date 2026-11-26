@@ -76,6 +76,7 @@
           windmill = false;
           grampsweb = true;
           oxicloud = true;
+          dawarich = true;
         };
       };
     in

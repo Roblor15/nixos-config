@@ -174,4 +174,14 @@ in
     nas
     zimaboard
   ];
+  "dawarich-secretbase.age".publicKeys = [
+    roblor-desktop
+    nas
+    zimaboard
+  ];
+  "authelia_oidc_dawarich.age".publicKeys = [
+    roblor-desktop
+    nas
+    zimaboard
+  ];
 }

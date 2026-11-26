@@ -398,6 +398,24 @@ in
                 ];
                 token_endpoint_auth_method = "client_secret_post";
               }
+              {
+                client_id = "dawarich";
+                client_name = "Dawarich";
+                client_secret = "$pbkdf2-sha512$310000$zNDi10ICHVkzuylexG/JDA$DKGkREyyKu75yAuBuDitOSO2eIbDNaJcmUa5l8XQFmWR1DLJIYyPgg5wsp/snerl0rrpqftvQ1LzJQwomylKyQ";
+                public = false;
+                authorization_policy = "one_factor";
+                redirect_uris = [
+                  "https://dawarich.${cfg.domain}/users/auth/openid_connect/callback"
+                ];
+                scopes = [
+                  "openid"
+                  "profile"
+                  "email"
+                  # "groups"
+                ];
+                # token_endpoint_auth_method = "client_secret_post";
+                # userinfo_signed_response_alg = "none";
+              }
             ];
           };
         };

@@ -15,5 +15,6 @@
     ./windmill.nix
     ./grampsweb.nix
     ./oxicloud.nix
+    ./dawarich.nix
   ];
 }

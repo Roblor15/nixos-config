@@ -397,6 +397,10 @@
     enable = NASOptions.services.oxicloud;
     domain = NASOptions.domain;
   };
+  myNas.services.dawarich = {
+    enable = NASOptions.services.dawarich;
+    domain = NASOptions.domain;
+  };
   myNas.users = {
     enable = NASOptions.services.users;
     users = {

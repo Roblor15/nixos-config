@@ -177,6 +177,9 @@ in
         # TODO: add immich-role
         identity_providers = {
           oidc = {
+            claims_policies = {
+              dreeve.id_token = [ "email" "email_verified" ];
+            };
             lifespans = {
               access_token = "1h"; # Mantiene alta la sicurezza sui singoli token di accesso
               id_token = "1h";
@@ -397,6 +400,25 @@ in
                   "groups"
                 ];
                 token_endpoint_auth_method = "client_secret_post";
+              }
+              {
+                client_id = "dreeve";
+                client_name = "Dreeve";
+                claims_policy = "dreeve";
+                client_secret = "$pbkdf2-sha512$310000$BizFsAQ4Fx2SuTbMd59sbA$F75SLvOPoVZ1fbmHo1..kn5gKx0mxGsOJ5lxik2Pv0qd7qy4VfBlXJUFn8HEWttxqQ.qn3ffzhhZuUUIv3K21Q";
+                public = false;
+                authorization_policy = "one_factor";
+                redirect_uris = [
+                  "https://dreeve.${cfg.domain}/admin/login/oidc/callback"
+                ];
+                scopes = [
+                  "openid"
+                  "email"
+                  "profile"
+                ];
+                token_endpoint_auth_method = "client_secret_basic";
+                id_token_signed_response_alg = "RS256";
+                userinfo_signed_response_alg = "none";
               }
               {
                 client_id = "dawarich";

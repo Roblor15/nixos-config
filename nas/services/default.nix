@@ -16,5 +16,6 @@
     ./grampsweb.nix
     ./oxicloud.nix
     ./dawarich.nix
+    ./dreeve.nix
   ];
 }

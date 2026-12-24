@@ -29,15 +29,15 @@ in
         "/mnt/hdd/oxicloud/data" = {
           d = {
             mode = "0750";
-            user = "root";
-            group = "root";
+            user = "1001";
+            group = "1001";
           };
         };
         "/mnt/hdd/oxicloud/db" = {
           d = {
-            mode = "0750";
-            user = "root";
-            group = "root";
+            mode = "0700";
+            user = "70";
+            group = "70";
           };
         };
       };
@@ -62,7 +62,7 @@ in
           image = "postgres:18.2-alpine3.23";
 
           volumes = [
-            "/mnt/hdd/oxicloud/db:/var/lib/postgresql/data"
+            "/mnt/hdd/oxicloud/db:/var/lib/postgresql"
           ];
 
           environment = {

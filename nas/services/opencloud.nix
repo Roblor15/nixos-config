@@ -2,15 +2,11 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 
 let
   cfg = config.myNas.services.opencloud;
-  unstablePkgs = import inputs.unstable {
-    system = pkgs.system;
-  };
 
   cspConfig = pkgs.writeText "opencloud-csp.yaml" ''
     directives:
@@ -81,9 +77,9 @@ in
     # 2. Configurazione Servizio OpenCloud
     services.opencloud = {
       enable = true;
-      package = unstablePkgs.opencloud;
-      idpWebPackage = unstablePkgs.opencloud.idp-web;
-      webPackage = unstablePkgs.opencloud.web;
+      package = pkgs.opencloud;
+      idpWebPackage = pkgs.opencloud.idp-web;
+      webPackage = pkgs.opencloud.web;
       address = "127.0.0.1";
       port = 9200; # Assicurati che coincida con la porta del servizio
       url = "https://opencloud.${cfg.domain}";

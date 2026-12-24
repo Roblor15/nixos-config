@@ -145,10 +145,10 @@
           rapidraw
           (appimageTools.wrapType2 {
             pname = "atomic-chat";
-            version = "2.4.5";
+            version = "2.6.15";
             src = fetchurl {
-              url = "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.4.5/Atomic.Chat_2.4.5_amd64.AppImage";
-              sha256 = "1wbbw2j9kv2wcffw30b98d8396b1nlb9ihir7w59x8l9yspgrsnw";
+              url = "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.15/Atomic.Chat_2.6.15_amd64.AppImage";
+              sha256 = "15pp3bscjjb7fgnyvr56kzf5p8hjymy55v34cbx0016kng593kp4";
             };
             extraPkgs = pkgs: with pkgs; [
               libgpg-error

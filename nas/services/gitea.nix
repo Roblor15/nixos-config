@@ -62,7 +62,6 @@ in
           REQUIRE_SIGNIN_VIEW = true;
         };
         server = {
-          DOMAIN = "git.${cfg.domain}";
           ROOT_URL = "https://git.${cfg.domain}/";
 
           # Gitea ascolta su localhost:3000

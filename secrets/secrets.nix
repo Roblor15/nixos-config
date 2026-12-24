@@ -184,4 +184,14 @@ in
     nas
     zimaboard
   ];
+  "dreeve_env.age".publicKeys = [
+    roblor-desktop
+    nas
+    zimaboard
+  ];
+  "authelia_oidc_dreeve.age".publicKeys = [
+    roblor-desktop
+    nas
+    zimaboard
+  ];
 }

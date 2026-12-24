@@ -85,6 +85,9 @@ in
       "hddpool/gitea-data" = {
         useTemplate = [ "hdd_backup" ];
       };
+      "hddpool/dreeve" = {
+        useTemplate = [ "hdd_backup" ];
+      };
 
       # --- DESTINAZIONI BACKUP (Mancavano questi!) ---
       "hddpool/backups/home" = {
@@ -123,7 +126,7 @@ in
         target = "hddpool/backups/opencloud";
       };
       "backup-oxicloud-db" = {
-        source = "rpool/local/oxicloud-db";
+        source = "rpool/safe/oxicloud-db";
         target = "hddpool/backups/oxicloud-db";
       };
     };

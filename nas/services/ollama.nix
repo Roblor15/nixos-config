@@ -8,9 +8,6 @@
 
 let
   cfg = config.myNas.services.ollama;
-  unstablePkgs = import inputs.unstable {
-    system = pkgs.system;
-  };
 in
 {
   options.myNas.services.ollama = {
@@ -23,7 +20,6 @@ in
 
   config = lib.mkIf cfg.enable {
     services.ollama = {
-      package = unstablePkgs.ollama;
       enable = true;
 
       # L'Intel N150 non ha GPU Nvidia/AMD.

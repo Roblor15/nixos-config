@@ -153,9 +153,10 @@
     enable = true;
     nssmdns4 = true;
     openFirewall = true; # Open port 5353 for mDNS discovery
-    publish = {
-      enable = true;
-      userServices = true;
+    settings.publish = {
+      disable-publishing = false; # ex: publish.enable = true
+      disable-user-service-publishing = false; # ex: publish.userServices = true
+      publish-addresses = true; # implied by the old userServices = true
     };
   };
 

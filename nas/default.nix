@@ -29,7 +29,9 @@
 
   # 2. Scarica il pacchetto driver "out-of-tree" (FONDAMENTALE su NixOS)
   # Il kernel standard non supporta IT8613E, serve questo pacchetto extra.
-  boot.extraModulePackages = [ config.boot.kernelPackages.it87 ];
+  boot.extraModulePackages = [
+    (lib.hiPrio config.boot.kernelPackages.it87)
+  ];
 
   # 3. Configura il driver con l'ID corretto (trovato dai tuoi log)
   # ignore_resource_conflict=1 è spesso necessario su ZimaBoard per evitare conflitti ACPI
@@ -91,9 +93,9 @@
   services.avahi = {
     enable = true;
     nssmdns4 = true;
-    publish = {
-      enable = true;
-      addresses = true;
+    settings.publish = {
+      disable-publishing = false; # ex: publish.enable = true
+      publish-addresses = true; # ex: publish.addresses = true
     };
   };
 
@@ -265,7 +267,7 @@
         "github.com/caddy-dns/duckdns@v0.5.0"
         "github.com/caddy-dns/dynu@v1.0.0"
       ];
-      hash = "sha256-j/YThcmSjSQwIaJVrbH25rZV7lD6hZvpXtZ0TGR38Ns=";
+      hash = "sha256-L5GqijkR4Adbsq9kIqh6y5NG3cDE+2AqeeVcEeH1qA4=";
     };
     virtualHosts."*.${NASOptions.domain}".extraConfig = ''
       # 1. Configurazione TLS centralizzata (il token va nel file secret come detto prima)
@@ -399,6 +401,10 @@
   };
   myNas.services.dawarich = {
     enable = NASOptions.services.dawarich;
+    domain = NASOptions.domain;
+  };
+  myNas.services.dreeve = {
+    enable = NASOptions.services.dreeve;
     domain = NASOptions.domain;
   };
   myNas.users = {
@@ -623,5 +629,5 @@
     };
   };
 
-  systemd.services.greetd.wantedBy = pkgs.lib.mkForce [];
+  systemd.services.greetd.wantedBy = pkgs.lib.mkForce [ ];
 }

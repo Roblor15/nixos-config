@@ -73,7 +73,6 @@ in
       file = ../../secrets/opencloud_env.age;
     };
 
-    # systemd.services.opencloud.serviceConfig.EnvironmentFile = config.age.secrets.opencloud_env.path;
     # 2. Configurazione Servizio OpenCloud
     services.opencloud = {
       enable = true;
@@ -89,7 +88,8 @@ in
       user = "opencloud";
       group = "opencloud";
       stateDir = "/mnt/hdd/opencloud";
-      # environmentFile = config.age.secrets.opencloud_secrets.path;
+      # NOTIFICATIONS_SMTP_PASSWORD
+      environmentFile = config.age.secrets.opencloud_env.path;
 
       environment = {
         # Basic OIDC Configuration

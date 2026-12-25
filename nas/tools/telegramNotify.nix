@@ -12,8 +12,8 @@ pkgs.writeShellScript "telegram-notify" ''
   # Aggiungiamo un piccolo filtro sed per evitare che eventuali simboli "<" o ">" nei log rompano l'HTML
   BODY="$(echo "$EMAIL" | sed '1,/^$/d' | sed 's/</\&lt;/g; s/>/\&gt;/g')"
 
-  CHAT_ID="$(cat ''${config.age.secrets.telegram_chat_id.path})"
-  TOKEN="$(cat ''${config.age.secrets.telegram_token.path})"
+  CHAT_ID="$(cat ${config.age.secrets.telegram_chat_id.path})"
+  TOKEN="$(cat ${config.age.secrets.telegram_token.path})"
 
   ${pkgs.curl}/bin/curl -s -X POST \
     "https://api.telegram.org/bot$TOKEN/sendMessage" \

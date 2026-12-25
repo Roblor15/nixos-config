@@ -17,6 +17,7 @@
     ./programs/vscode.nix
     ./programs/zathura.nix
     ./programs/wezterm.nix
+    ./programs/ai.nix
   ]
   ++ (
     if (variants.hyprland) then
@@ -135,6 +136,31 @@
     )
     ++ (
       if (variants.hostName == "roblor-desktop") then
+        let
+          strata-cli = pkgs.buildFHSEnv {
+            name = "strata-cli";
+            targetPkgs =
+              p: with p; [
+                curl
+                cacert
+                gnutar
+                gzip
+                coreutils
+                gawk
+                gnused
+                pciutils
+                stdenv.cc.cc.lib
+                zlib
+                libffi
+                openssl
+                sqlite
+                ncurses
+                xz
+                # Se lanci anche il motore GPU da CLI, aggiungi qui le tue librerie (es. vulkan-loader mesa)
+              ];
+            runScript = "/home/roblor/.local/share/strata/terminal/current/bin/strata";
+          };
+        in
         [
           openrgb-with-all-plugins
           lact
@@ -150,11 +176,26 @@
               url = "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.15/Atomic.Chat_2.6.15_amd64.AppImage";
               sha256 = "15pp3bscjjb7fgnyvr56kzf5p8hjymy55v34cbx0016kng593kp4";
             };
-            extraPkgs = pkgs: with pkgs; [
-              libgpg-error
-              libgcrypt
-            ];
+            extraPkgs =
+              pkgs: with pkgs; [
+                libgpg-error
+                libgcrypt
+              ];
           })
+          (appimageTools.wrapType2 {
+            pname = "strata";
+            version = "2.6.15";
+            src = fetchurl {
+              url = "https://github.com/Niko1221/Strata/releases/download/v0.2.41/Strata-0.2.41-linux-x86_64.AppImage";
+              sha256 = "1xdj1bsck0jl6ifqjl02cddxbs8dfn6zhs5bg6apxafibp3gpn43";
+            };
+            profile = ''
+              unset GIO_EXTRA_MODULES
+            '';
+            # extraPkgs = pkgs: with pkgs; [
+            # ];
+          })
+          strata-cli
         ]
       else
         [

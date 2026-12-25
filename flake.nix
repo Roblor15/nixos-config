@@ -43,6 +43,10 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "unstable";
     };
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "unstable";
+    };
     deploy-rs.url = "github:serokell/deploy-rs";
   };
 

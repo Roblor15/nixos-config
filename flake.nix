@@ -27,10 +27,6 @@
       inputs.nixpkgs.follows = "unstable";
     };
     hyprland.url = "github:hyprwm/Hyprland";
-    lanzaboote-stable = {
-      url = "github:nix-community/lanzaboote/v0.4.3";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     lanzaboote-unstable = {
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "unstable";
@@ -226,7 +222,6 @@
           };
         };
         modules = [
-          inputs.lanzaboote-stable.nixosModules.lanzaboote
           inputs.agenix-stable.nixosModules.default
           (
             { config, pkgs, ... }:
@@ -259,7 +254,6 @@
           };
         };
         modules = [
-          inputs.lanzaboote-stable.nixosModules.lanzaboote
           inputs.agenix-stable.nixosModules.default
           (
             { config, pkgs, ... }:

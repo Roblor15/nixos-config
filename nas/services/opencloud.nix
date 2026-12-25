@@ -73,7 +73,6 @@ in
       file = ../../secrets/opencloud_env.age;
     };
 
-    # systemd.services.opencloud.serviceConfig.EnvironmentFile = config.age.secrets.opencloud_env.path;
     # 2. Configurazione Servizio OpenCloud
     services.opencloud = {
       enable = true;
@@ -89,7 +88,8 @@ in
       user = "opencloud";
       group = "opencloud";
       stateDir = "/mnt/hdd/opencloud";
-      # environmentFile = config.age.secrets.opencloud_secrets.path;
+      # NOTIFICATIONS_SMTP_PASSWORD
+      environmentFile = config.age.secrets.opencloud_env.path;
 
       environment = {
         # Basic OIDC Configuration
@@ -142,8 +142,6 @@ in
         # WOPI Configuration
         "COLLABORATION_WOPI_SRC" = "https://wopi.${cfg.domain}";
 
-        # Ensure the JWT secret matches ONLYOFFICE's secret if you configured one
-        "COLLABORATION_JWT_SECRET" = "ciaociao";
         "COLLABORATION_APP_INSECURE" = "false"; # Add this line
         "COLLABORATION_APP_PROOF_DISABLE" = "true";
 

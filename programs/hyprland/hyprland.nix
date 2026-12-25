@@ -651,7 +651,7 @@
           {
             _args = [
               "XF86MonBrightnessUp"
-              (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"light -T 1.2\")")
+              (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"brightnessctl -e set 5%+\")")
               {
                 locked = true;
                 repeating = true;
@@ -661,7 +661,7 @@
           {
             _args = [
               "XF86MonBrightnessDown"
-              (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"light -T 0.8\")")
+              (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"brightnessctl -e -n 1 set 5%-\")")
               {
                 locked = true;
                 repeating = true;

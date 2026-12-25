@@ -207,11 +207,9 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ 3000 5173 ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  networking.firewall.enable = false;
+  networking.firewall.enable = true;
+  # API di Strata sul desktop, usata da opencode anche dagli altri portatili
+  networking.firewall.allowedTCPPorts = lib.optionals (variants.hostName == "roblor-desktop") [ 47831 ];
   networking.interfaces = lib.mkIf (variants.hostName == "roblor-desktop") {
     enp14s0.wakeOnLan = {
       enable = true;

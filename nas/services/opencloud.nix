@@ -142,8 +142,6 @@ in
         # WOPI Configuration
         "COLLABORATION_WOPI_SRC" = "https://wopi.${cfg.domain}";
 
-        # Ensure the JWT secret matches ONLYOFFICE's secret if you configured one
-        "COLLABORATION_JWT_SECRET" = "ciaociao";
         "COLLABORATION_APP_INSECURE" = "false"; # Add this line
         "COLLABORATION_APP_PROOF_DISABLE" = "true";
 

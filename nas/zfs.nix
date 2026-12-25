@@ -18,7 +18,7 @@ in
 
   services.sanoid = {
     enable = true;
-    interval = "minutely"; # Esegue lo script ogni minuto per precisione, ma crea snap secondo policy
+    interval = "hourly"; # La policy piu' fine e' oraria
 
     # Definizione delle policy (quanti backup tenere)
     templates = {
@@ -107,7 +107,7 @@ in
 
   services.syncoid = {
     enable = true;
-    # Esegue la sincronizzazione ogni 15 minuti.
+    # Esegue la sincronizzazione ogni ora.
     interval = "hourly";
 
     # Comandi di backup (Local Backup)
@@ -130,6 +130,13 @@ in
         target = "hddpool/backups/oxicloud-db";
       };
     };
+  };
+
+  # Dump giornaliero di tutti i database sull'HDD: /var/lib/postgresql sta su
+  # rpool/local/root, che non e' coperto da sanoid/syncoid.
+  services.postgresqlBackup = {
+    enable = true;
+    location = "/mnt/hdd/backups/postgresql";
   };
 
   services.zfs.autoScrub = {

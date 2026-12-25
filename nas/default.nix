@@ -198,7 +198,7 @@
     poppler-utils
     moonlight-qt
     qt6.qtwayland
-    python315
+    python3
 
     # Gestione dischi CLI (sostituiscono gparted)
     parted

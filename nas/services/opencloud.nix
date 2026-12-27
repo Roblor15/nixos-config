@@ -88,8 +88,8 @@ in
       user = "opencloud";
       group = "opencloud";
       stateDir = "/mnt/hdd/opencloud";
-      # NOTIFICATIONS_SMTP_PASSWORD
-      environmentFile = config.age.secrets.opencloud_env.path;
+      # Not used as it will be substituted by oxicloud
+      # environmentFile = config.age.secrets.opencloud_env.path;
 
       environment = {
         # Basic OIDC Configuration

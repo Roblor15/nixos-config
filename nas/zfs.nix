@@ -14,7 +14,7 @@ in
   boot.zfs.forceImportRoot = false;
 
   # --- 1. TUNING PERFORMANCE (16GB RAM) ---
-  boot.kernelParams = [ "zfs.zfs_arc_max=6442450944" ];
+  boot.kernelParams = [ "zfs.zfs_arc_max=4294967296" ];
 
   services.sanoid = {
     enable = true;
@@ -65,7 +65,7 @@ in
       "rpool/safe/opencloud" = {
         useTemplate = [ "ssd_backup" ];
       };
-      "rpool/safe/oxicloud-db" = {
+      "rpool/local/oxicloud-db" = {
         useTemplate = [ "ssd_backup" ];
       };
 
@@ -126,17 +126,53 @@ in
         target = "hddpool/backups/opencloud";
       };
       "backup-oxicloud-db" = {
-        source = "rpool/safe/oxicloud-db";
+        source = "rpool/local/oxicloud-db";
         target = "hddpool/backups/oxicloud-db";
       };
     };
   };
 
-  # Dump giornaliero di tutti i database sull'HDD: /var/lib/postgresql sta su
-  # rpool/local/root, che non e' coperto da sanoid/syncoid.
+  # Dump e copie dello stato che sta su rpool/local/root (non coperto da
+  # sanoid/syncoid). Finiscono in /persist, che viene gia' snapshottato e
+  # replicato sull'HDD. NB: /mnt/hdd di per se' sta sull'SSD, non sull'HDD.
   services.postgresqlBackup = {
     enable = true;
-    location = "/mnt/hdd/backups/postgresql";
+    location = "/persist/backups/postgresql";
+  };
+
+  systemd.tmpfiles.rules = [
+    "d /persist/backups 0755 root root -"
+    "d /persist/backups/state 0700 root root -"
+  ];
+
+  systemd.services.state-backup = {
+    description = "Copia dello stato dei servizi in /persist";
+    startAt = "*-*-* 01:30:00";
+    path = with pkgs; [
+      rsync
+      sqlite
+      findutils
+    ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      set -eu
+      for src in /var/lib/authelia-main /var/lib/private/lldap /var/lib/grampsweb /var/lib/gitea; do
+        [ -d "$src" ] || continue
+        dst="/persist/backups/state/$(basename "$src")"
+        mkdir -p "$dst"
+        rsync -a --delete --delete-excluded \
+          --exclude=/tmp --exclude=/cache --exclude=/thumbnail_cache --exclude=/indexdir --exclude=/log \
+          "$src/" "$dst/"
+
+        # I database SQLite vanno ricopiati con .backup per avere una copia coerente
+        (cd "$src" && find . \( -name '*.db' -o -name '*.sqlite3' \) -type f -print0) |
+          while IFS= read -r -d "" db; do
+            [ -f "$dst/$db" ] || continue
+            rm -f "$dst/$db" "$dst/$db-wal" "$dst/$db-shm"
+            sqlite3 "$src/$db" ".timeout 30000" ".backup '$dst/$db'"
+          done
+      done
+    '';
   };
 
   services.zfs.autoScrub = {

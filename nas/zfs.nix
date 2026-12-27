@@ -156,7 +156,8 @@ in
     serviceConfig.Type = "oneshot";
     script = ''
       set -eu
-      for src in /var/lib/authelia-main /var/lib/private/lldap /var/lib/grampsweb /var/lib/gitea; do
+      for src in /var/lib/authelia-main /var/lib/private/lldap /var/lib/grampsweb /var/lib/gitea \
+        /var/lib/dawarich /var/lib/netbird /var/lib/nixos /etc/opencloud /etc/ssh; do
         [ -d "$src" ] || continue
         dst="/persist/backups/state/$(basename "$src")"
         mkdir -p "$dst"

@@ -128,6 +128,7 @@
           hyprlock
           hyprpaper
           wlsunset
+          brightnessctl
           eww
           waypipe
         ]
@@ -184,7 +185,7 @@
           })
           (appimageTools.wrapType2 {
             pname = "strata";
-            version = "2.6.15";
+            version = "0.2.41";
             src = fetchurl {
               url = "https://github.com/Niko1221/Strata/releases/download/v0.2.41/Strata-0.2.41-linux-x86_64.AppImage";
               sha256 = "1xdj1bsck0jl6ifqjl02cddxbs8dfn6zhs5bg6apxafibp3gpn43";

@@ -25,8 +25,8 @@
 
     listener {
         timeout = 150                                # 2.5min.
-        on-timeout = light -O && light -S 5          # set monitor backlight to minimum, avoid 0 on OLED monitor.
-        on-resume = light -I                 # monitor backlight restore.
+        on-timeout = brightnessctl -s set 5%          # set monitor backlight to minimum, avoid 0 on OLED monitor.
+        on-resume = brightnessctl -r                 # monitor backlight restore.
     }
 
     listener {
@@ -41,7 +41,7 @@
     }
 
     listener {
-        timeout = 400                                 # 30min
+        timeout = 400                                 # 400s
         on-timeout = systemctl suspend                # suspend pc
     }
   '';

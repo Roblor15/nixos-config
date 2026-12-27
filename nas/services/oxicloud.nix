@@ -68,8 +68,10 @@ in
           environment = {
             POSTGRES_DB = "oxicloud";
             POSTGRES_USER = "postgres";
-            POSTGRES_PASSWORD = "postgres";
           };
+
+          # POSTGRES_PASSWORD
+          environmentFiles = [ config.age.secrets.oxicloud_env.path ];
 
           # ports = [
           #   "127.0.0.1:5432:5432"
@@ -92,7 +94,7 @@ in
             OXICLOUD_SERVER_PORT = "8086";
             OXICLOUD_BASE_URL = "https://oxicloud.${cfg.domain}";
             OXICLOUD_STORAGE_PATH = "/app/storage";
-            OXICLOUD_DB_CONNECTION_STRING = "postgres://postgres:postgres@oxicloud-db:5432/oxicloud";
+            # OXICLOUD_DB_CONNECTION_STRING arriva da oxicloud-env.age
             OXICLOUD_OIDC_PROVIDER_NAME = "Authelia";
             OXICLOUD_OIDC_ISSUER_URL = "https://auth.${cfg.domain}";
             OXICLOUD_OIDC_CLIENT_ID = "oxicloud";

@@ -109,7 +109,7 @@ in
         };
 
         grampsweb = {
-          image = "ghcr.io/gramps-project/grampsweb:latest";
+          image = "ghcr.io/gramps-project/grampsweb@sha256:c401ff5ec29f71c849dea9467e31821acc148eb7dda36048bc6394c840b419bd";
           autoStart = true;
           ports = [ "127.0.0.1:8889:5000" ];
           environment = sharedEnvironment;
@@ -120,7 +120,7 @@ in
         };
 
         grampsweb_celery = {
-          image = "ghcr.io/gramps-project/grampsweb:latest";
+          image = "ghcr.io/gramps-project/grampsweb@sha256:c401ff5ec29f71c849dea9467e31821acc148eb7dda36048bc6394c840b419bd";
           autoStart = true;
           cmd = [ "celery" "-A" "gramps_webapi.celery" "worker" "--loglevel=INFO" "--concurrency=2" ];
           environment = sharedEnvironment;

@@ -75,7 +75,7 @@
 				(scale :class "bribar" 
 					:value current-brightness 
 					:tooltip "Brightness: ${current-brightness}%" 
-					:onchange "light -S {}%" 
+					:onchange "brightnessctl set {}%"
 					:orientation "v" 
 					:flipped true 
 					:max 101 
@@ -89,7 +89,7 @@
 	)
 )
 
-(defpoll current-brightness :interval "1s" "light -G")
+(defpoll current-brightness :interval "1s" "brightnessctl -m | cut -d, -f4 | tr -d %")
 (defvar bright false)
 
 ;; Volume Widgets ;;

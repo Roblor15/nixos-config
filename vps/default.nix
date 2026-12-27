@@ -201,11 +201,6 @@
     };
   };
 
-  age.secrets.duckdns_key = {
-    file = ../secrets/duckdns_key.age;
-    owner = "root";
-    group = "root";
-  };
   age.secrets.dynu_env = {
     file = ../secrets/dynu_env.age;
     owner = "root";

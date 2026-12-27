@@ -64,8 +64,9 @@ in
 
     image = lib.mkOption {
       type = lib.types.str;
-      default = "docker.io/robiningelbrecht/dreeve:latest";
-      description = "Container image; pin a version tag for reproducible updates";
+      # v5.9.7
+      default = "docker.io/robiningelbrecht/dreeve@sha256:24bd01dda37506b1f84a1fb2854c9d2b58886335b3ec72cd71860003675d01ff";
+      description = "Container image; pinned by digest for reproducible updates";
     };
 
     port = lib.mkOption {

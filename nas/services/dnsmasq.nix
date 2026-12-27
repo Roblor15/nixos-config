@@ -26,9 +26,8 @@
       
       # UPSTREAM DNS (A chi chiede Dnsmasq se non sa la risposta?)
       server = [
-        "100.100.100.100"  # 1. Chiedi a Netbird (MagicDNS)
-        "1.1.1.1"          # 2. Chiedi a Cloudflare (Internet)
-        "8.8.8.8"          # 3. Backup Google
+        "1.1.1.1"          # Chiedi a Cloudflare (Internet)
+        "8.8.8.8"          # Backup Google
       ];
 
       address = "/.lorenzon-cloud.ddnsfree.com/192.168.188.90";

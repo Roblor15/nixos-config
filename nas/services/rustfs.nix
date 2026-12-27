@@ -39,15 +39,14 @@ in
           # Environment variables (Strings only)
           environment = {
             RUSTFS_ADDRESS = "9000";
-            # RUSTFS_ACCESS_KEY = "rustfsadmin";
-            # RUSTFS_SECRET_KEY = "rustfsadmin";
+            # RUSTFS_ACCESS_KEY e RUSTFS_SECRET_KEY arrivano da rustfs_env.age
             RUSTFS_CONSOLE_ENABLE = "true";
             # RUSTFS_SERVER_DOMAINS = domain;
           };
 
           ports = [
-            "9000:9000" # API
-            "9001:9001" # Web Console
+            "127.0.0.1:9000:9000" # API
+            "127.0.0.1:9001:9001" # Web Console
           ];
 
           cmd = [
@@ -56,10 +55,6 @@ in
             "--console-enable"
             # "--server-domains"
             # domain
-            "--access-key"
-            "rustfsadmin"
-            "--secret-key"
-            "rustfsadmin"
             "/data"
           ];
         };
